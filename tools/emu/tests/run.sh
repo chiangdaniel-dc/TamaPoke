@@ -46,7 +46,7 @@ fi
 
 # arrays, not a string: the sprite dir has to reach the compiler still quoted,
 # and passing these through eval silently strips them
-CORE=("$ROOT/gbsynth.cpp" "$ROOT/pet.cpp" "$ROOT/i18n.cpp" "$ROOT/party.cpp" "$ROOT/battle.cpp" "$ROOT/link.cpp" "$ROOT/save.cpp" "$ROOT/steps.cpp" "$ROOT/weather.cpp" "$ROOT/talk.cpp" "$ROOT/album.cpp")
+CORE=("$ROOT/gbsynth.cpp" "$ROOT/cry.cpp" "$ROOT/pet.cpp" "$ROOT/i18n.cpp" "$ROOT/party.cpp" "$ROOT/battle.cpp" "$ROOT/link.cpp" "$ROOT/save.cpp" "$ROOT/steps.cpp" "$ROOT/weather.cpp" "$ROOT/talk.cpp" "$ROOT/album.cpp")
 FLAGS=(-std=c++17 -O1 -w -DGAME_MODE_DEFAULT=0 -I"$EMU" -I"$ROOT" -DSPRITE_DIR="\"$ROOT/tools/sdcard/mons\"")
 
 # these drive setup()/loop()/render(), so they need the sketch itself
