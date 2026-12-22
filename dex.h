@@ -143,7 +143,7 @@ static const DexEntry DEX_TBL[DEX_COUNT + 1] = {
   { "SLOWBRO", 0, 0, R_EVO, 0x4C98, 95, 75, 110, 30, 100, 80, 1, T_WATER, T_PSYCHIC },  // 80 water/psychic
   { "MAGNEMITE", 82, 30, R_COMUN, 0xBCA1, 25, 35, 70, 45, 95, 55, 0, T_ELECTRIC, T_STEEL },  // 81 electric/steel
   { "MAGNETON", 462, 30, R_EVO, 0xBCA1, 50, 60, 95, 70, 120, 70, 0, T_ELECTRIC, T_STEEL },  // 82 electric/steel
-  { "FARFETCHD", 0, 0, R_RARO, 0x8C4D, 52, 90, 55, 60, 58, 62, 0, T_NORMAL, T_FLYING },  // 83 normal/flying
+  { "KURASI", 0, 0, R_RARO, 0x5A47, 35, 55, 35, 35, 30, 30, 2, T_DARK, T_NONE },  // 83 dark
   { "DODUO", 85, 31, R_COMUN, 0x8C4D, 35, 85, 45, 75, 35, 35, 0, T_NORMAL, T_FLYING },  // 84 normal/flying
   { "DODRIO", 0, 0, R_EVO, 0x8C4D, 60, 110, 70, 110, 60, 60, 0, T_NORMAL, T_FLYING },  // 85 normal/flying
   { "SEEL", 87, 34, R_COMUN, 0x4C98, 65, 45, 55, 45, 45, 70, 1, T_WATER, T_NONE },  // 86 water
@@ -873,8 +873,8 @@ static const DexEntry DEX_TBL[DEX_COUNT + 1] = {
 };
 
 // the game's first egg: classic starters
-static const int16_t CLASSIC_DEX[] = { 1, 4, 7, 25, 133 };
-#define NUM_CLASSIC_DEX 5
+static const int16_t CLASSIC_DEX[] = { 83, 4, 7, 1, 25, 133 };
+#define NUM_CLASSIC_DEX 6
 
 // Which generation an egg may come from. A region is decided by the BASE
 // species, and evolutions follow wherever they lead.
@@ -884,23 +884,23 @@ struct RegionInfo {
   const int16_t *starters;
   uint8_t starterCount;
 };
-static const int16_t REGION_START_KANTO[] = { 1, 4, 7, 25, 133 };
+static const int16_t REGION_START_KANTO[] = { 83, 4, 7, 1, 25, 133 };
 static const int16_t REGION_START_JOHTO[] = { 152, 155, 158 };
 static const int16_t REGION_START_HOENN[] = { 252, 255, 258 };
 static const int16_t REGION_START_SINNOH[] = { 387, 390, 393 };
 static const int16_t REGION_START_UNOVA[] = { 495, 498, 501 };
 static const int16_t REGION_START_KALOS[] = { 650, 653, 656 };
 static const int16_t REGION_START_ALOLA[] = { 722, 725, 728 };
-static const int16_t REGION_START_ALL[] = { 1, 4, 7, 25, 133, 152, 155, 158, 252, 255, 258, 387, 390, 393, 495, 498, 501, 650, 653, 656, 722, 725, 728 };
+static const int16_t REGION_START_ALL[] = { 1, 4, 7, 25, 83, 133, 152, 155, 158, 252, 255, 258, 387, 390, 393, 495, 498, 501, 650, 653, 656, 722, 725, 728 };
 #define REGION_COUNT 8
 #define REGION_ALL 7
 static const RegionInfo REGIONS[REGION_COUNT] = {
-  { "KANTO", 1, 151, REGION_START_KANTO, 5 },
+  { "KANTO", 1, 151, REGION_START_KANTO, 6 },
   { "JOHTO", 152, 251, REGION_START_JOHTO, 3 },
   { "HOENN", 252, 386, REGION_START_HOENN, 3 },
   { "SINNOH", 387, 493, REGION_START_SINNOH, 3 },
   { "UNOVA", 494, 649, REGION_START_UNOVA, 3 },
   { "KALOS", 650, 721, REGION_START_KALOS, 3 },
   { "ALOLA", 722, 809, REGION_START_ALOLA, 3 },
-  { "ALL", 1, 809, REGION_START_ALL, 23 },
+  { "ALL", 1, 809, REGION_START_ALL, 24 },
 };

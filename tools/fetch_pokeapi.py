@@ -25,6 +25,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
 from dex_moves import MOVES
+from dex_data import CUSTOM_PETS
 
 # The python.org macOS builds ship no CA bundle, so a plain urlopen against
 # HTTPS dies with CERTIFICATE_VERIFY_FAILED. certifi comes with those same
@@ -141,7 +142,8 @@ def main():
     missing = set(wanted)
 
     for num in range(1, DEX_COUNT + 1):
-        d = fetch(num)
+        src = CUSTOM_PETS.get(num, num)      # a custom pet borrows another species' data
+        d = fetch(src)
         s = d['stats']
         stats[num] = (s['hp'], s['attack'], s['defense'], s['speed'],
                       s['special-attack'], s['special-defense'])
@@ -161,7 +163,7 @@ def main():
             # some games, and the minimum flattened Charizard's whole set to 1.
             # FireRed/LeafGreen is the pick -- Kanto, all 151, properly gated.
             lvlup = [lvl for meth, lvl, vg in m['details']
-                     if meth == 'level-up' and vg == level_vg(num) and lvl > 0]
+                     if meth == 'level-up' and vg == level_vg(src) and lvl > 0]
             if not lvlup:   # not in that game (or only at level 1): any game
                 lvlup = [lvl for meth, lvl, _vg in m['details']
                          if meth == 'level-up' and lvl > 1]

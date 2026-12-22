@@ -1214,7 +1214,7 @@ public:
   // the user decides in a dialog; "keep/stay together" postpones and re-offers later
   bool wantFarewellButton() const { return canFarewellNow() && ageMinutes >= farDeclinedAge; }
   void declineFarewell() { farDeclinedAge = ageMinutes + 1440; } // re-offers within 1 day
-  // first game: the player picks a starter (Bulbasaur/Charmander/Squirtle)
+  // first game: the player picks a starter (Kurasi/Charmander/Squirtle in Kanto)
   bool awaitingStarter() const { return starterPick; }
   void chooseStarter(int16_t dex) { eggTarget = dex; starterPick = false; save(); }
   void factoryReset() { prefs.clear(); }  // wipes the NVS (test: serial command WIPE)

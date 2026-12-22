@@ -49,6 +49,11 @@ JOHTO_END = 251
 RAW2 = 'https://raw.githubusercontent.com/pret/pokecrystal/master/'
 
 
+# Custom pets have no cry of their own, so they borrow one: dex -> Gen 1 dex.
+# KURASI (83) is a dog, so it barks like GROWLITHE instead of quacking.
+BORROWED = {83: 58}
+
+
 def fetch(path, raw=None):
     r = subprocess.run(['curl', '-fsSL', (raw or RAW) + path], capture_output=True)
     if r.returncode != 0:
@@ -337,7 +342,7 @@ def main():
     L.append('static const CryMon CRY_MON[CRY_DEX] = {')
     for d in range(1, JOHTO_END + 1):
         if d <= KANTO:
-            b, p, l = table[d]
+            b, p, l = table[BORROWED.get(d, d)]
             L.append('  { %d, %d, %d },' % (b, p, l + 0x80))
         else:
             b, p, t = g2mons[d]

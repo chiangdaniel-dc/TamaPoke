@@ -169,7 +169,7 @@ def check(limit=None):
     and its accepted differences live in KNOWN; everything above 151 was
     generated and must match exactly.
     """
-    from dex_data import DEX, TYPE_ACCENTS, LEGENDARY
+    from dex_data import DEX, TYPE_ACCENTS, LEGENDARY, CUSTOM_PETS
     if limit is None:
         limit = max(d[0] for d in DEX)
     from dex_types import TYPES
@@ -178,6 +178,9 @@ def check(limit=None):
     bad = 0
     for e in dex:
         n = e[0]
+        if n in CUSTOM_PETS:
+            print('  custom: dex %-3d %s, not compared' % (n, hand[n][2]))
+            continue
         h = hand[n]
         for i, what in ((1, 'slug'), (2, 'name'), (3, 'accent'),
                         (4, 'evolvesTo'), (5, 'level')):

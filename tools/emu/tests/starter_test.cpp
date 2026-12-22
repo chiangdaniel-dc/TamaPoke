@@ -35,13 +35,13 @@ int main(){
   render();
   ck(pet.awaitingStarter(), "a brand new save asks for a starter");
 
-  // --- the canonical trio, pinned. Reordering REGIONS[].starters would change
+  // --- the trio, pinned (Kanto's is KURASI, the custom pet, then the canonical two). Reordering REGIONS[].starters would change
   // the first screen anyone sees, and nothing else would notice.
-  const int16_t want[3][3] = { {1,4,7}, {152,155,158}, {252,255,258} };
+  const int16_t want[3][3] = { {83,4,7}, {152,155,158}, {252,255,258} };
   for (uint8_t r = 0; r < 3; r++) {
     bool ok = starterCountShown(r) == 3;
     for (uint8_t i = 0; i < 3; i++) if (starterOf(r,i) != want[r][i]) ok = false;
-    char m[64]; snprintf(m,sizeof(m),"%s offers its canonical three", REGIONS[r].name);
+    char m[64]; snprintf(m,sizeof(m),"%s offers its three starters", REGIONS[r].name);
     ck(ok, m);
   }
 
@@ -61,12 +61,13 @@ int main(){
   ck(REGIONS[0].starterCount > starterCountShown(0),
      "Kanto's egg pool still holds more than the three on screen");
   {
-    bool pika=false, eevee=false;
+    bool pika=false, eevee=false, bulba=false;
     for (uint8_t i=0;i<REGIONS[0].starterCount;i++){
       if (REGIONS[0].starters[i]==25) pika=true;
       if (REGIONS[0].starters[i]==133) eevee=true;
+      if (REGIONS[0].starters[i]==1) bulba=true;
     }
-    ck(pika && eevee, "Pikachu and Eevee are still reachable as a first egg");
+    ck(pika && eevee && bulba, "Pikachu, Eevee and Bulbasaur are still reachable as a first egg");
   }
 
   // --- drive the real two-step flow through onTap: Johto, then its middle one
@@ -96,6 +97,21 @@ int main(){
     pet.factoryReset();
     Pet fresh; fresh.begin();
     ck(fresh.awaitingStarter(), "a wiped save asks again");
+  }
+
+  // --- KURASI, picked with a real tap: it hatches, and as a final form it must
+  // never ask to evolve however old it gets
+  {
+    pet.factoryReset(); pet.begin();
+    pet.setRegion(0);
+    render();                                 // the region step was already done above
+    onTap(233, starterRowY(0));
+    ck(pet.eggPeek() == 83 && !strcmp(DEX_TBL[83].name, "KURASI"), "tapping the first Kanto row picks KURASI");
+    for (int i = 0; i < 6 && pet.isEgg(); i++) pet.eggTap();
+    ck(!pet.isEgg() && pet.speciesId == 83, "and KURASI is what hatches");
+    ck(DEX_TBL[83].type1 == T_DARK && DEX_TBL[83].type2 == T_NONE, "it is a pure Dark type");
+    pet.ageMinutes = 99UL * MINUTES_PER_LEVEL;
+    ck(!pet.canEvolveNow(), "and it never evolves");
   }
 
   printf("%s\n", bad?"FAILURES":"all good");

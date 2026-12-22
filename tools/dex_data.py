@@ -115,7 +115,9 @@ DEX = [
     (80, 'slowbro', 'SLOWBRO', 'agua', 0, 0),
     (81, 'magnemite', 'MAGNEMITE', 'electrico', 82, 30),
     (82, 'magneton', 'MAGNETON', 'electrico', 462, 30),
-    (83, 'farfetchd', 'FARFETCHD', 'normal', 0, 0),
+    # KURASI, the custom pet: a black Hokkaido Ken in Farfetch'd's old slot.
+    # See CUSTOM_PETS below.
+    (83, 'kurasi', 'KURASI', 'siniestro', 0, 0),
     (84, 'doduo', 'DODUO', 'normal', 85, 31),
     (85, 'dodrio', 'DODRIO', 'normal', 0, 0),
     (86, 'seel', 'SEEL', 'agua', 87, 34),
@@ -846,8 +848,14 @@ DEX = [
     (809, 'melmetal', 'MELMETAL', 'acero', 0, 0),
 ]
 
+# Custom pets: slot -> the species whose type, base stats and moves it borrows.
+# KURASI takes POOCHYENA's. fetch_pokeapi.py reads this so a refetch does not
+# bring Farfetch'd's numbers back, and gen_dex_data.py --check skips the slot.
+# The art is in tools/custom_pets/.
+CUSTOM_PETS = {83: 261}
+
 # the game's first egg is always a classic starter
-CLASSIC = [1, 4, 7, 25, 133]
+CLASSIC = [83, 4, 7, 1, 25, 133]
 
 # National dex ranges, and the starters offered for a first egg in each.
 #
@@ -866,7 +874,10 @@ CLASSIC = [1, 4, 7, 25, 133]
 EEVEE_BRANCHES = [134, 135, 136, 196, 197, 470, 471, 700]
 
 REGIONS = [
-    ('KANTO', 1,   151, [1, 4, 7, 25, 133]),
+    # The first three are the ones the starter screen shows; the rest only come
+    # as a first egg. 83 is KURASI, in Bulbasaur's place. To give it
+    # another starter's place, swap the order here and re-run gen_dex.py.
+    ('KANTO', 1,   151, [83, 4, 7, 1, 25, 133]),
     ('JOHTO', 152, 251, [152, 155, 158]),
     ('HOENN', 252, 386, [252, 255, 258]),
     ('SINNOH', 387, 493, [387, 390, 393]),

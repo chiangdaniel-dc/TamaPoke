@@ -104,7 +104,7 @@ TYPES = {
     77: ('fire', None), 78: ('fire', None),
     79: ('water', 'psychic'), 80: ('water', 'psychic'),
     81: ('electric', 'steel'), 82: ('electric', 'steel'),  # Steel from Gen 2
-    83: ('normal', 'flying'), 84: ('normal', 'flying'), 85: ('normal', 'flying'),
+    83: ('dark', None), 84: ('normal', 'flying'), 85: ('normal', 'flying'),
     86: ('water', None), 87: ('water', 'ice'),
     88: ('poison', None), 89: ('poison', None),
     90: ('water', None), 91: ('water', 'ice'),

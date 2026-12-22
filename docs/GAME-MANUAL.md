@@ -565,7 +565,9 @@ on food saves ~56: a cap in under 2 days, the crown in about 9, everything in th
 shop once (2 930 coins) in about 52 days.
 
 ### Eggs & who you get (spawn odds)
-- **First ever pet:** you pick a starter — **Bulbasaur / Charmander / Squirtle**.
+- **First ever pet:** you pick a starter — in Kanto, **Kurasi / Charmander / Squirtle**. **Kurasi** (#83) is
+  this version's own pet, a black Hokkaido Ken: Dark type, with Poochyena's base stats and moves, and no
+  evolution. It takes Farfetch'd's place in the Pokedex. Bulbasaur still hatches from eggs.
 - Hatch the egg: tap it **3×** (or wait — it hatches on its own).
 - Every later egg rolls a **rarity tier** (over the ~79 base forms that come from eggs):
 
@@ -771,7 +773,7 @@ what rate-limits rematching. A fully trained creature is told so.
 
 ## How to play
 
-On first run you **choose a starter** (Bulbasaur / Charmander / Squirtle). After
+On first run you **choose a starter** (Kurasi / Charmander / Squirtle in Kanto). After
 that you start with an **egg**. Tap it 3 times or wait and it hatches. From then
 on, care for your companion:
 
