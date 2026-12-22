@@ -753,9 +753,7 @@ static void stadiumTests() {
   ck(pet.coins >= coins0 + TOUR_COINS_BRONZE && pet.energy == 80 - TOUR_ENERGY_COST, "it paid its coins and cost 15 energy");
   ck(pet.tourBest[EV_SPRINT] > 0, "and the 100 m has a record now");
   click(233, 330);                                          // back to the list (after the podium has been seen)
-  pumpMs(120);
-  click(233, 132 + 76 * 0);                                 // the podium needs a tap first: this one leaves it
-  pumpMs(120);
+  pumpMs(120);                                              // no second tap: on the list it would start another 100 m
   // a jump event (page 2 holds the long jump and the high jump): one at a time
   tourOpen = true;
   { extern void tourSwipe(int); tourSwipe(-1); }
