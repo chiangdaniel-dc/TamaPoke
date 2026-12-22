@@ -139,7 +139,7 @@ static const TuneDef MUSIC[] = {
   { M_VICTORY, 5, false },
 };
 static volatile uint8_t gMusic = MUS_NONE;
-static volatile uint8_t gVol = 50;   // 0..100
+static volatile uint8_t gVol = AUDIO_VOL_DEFAULT;   // 0..100
 
 static int16_t buf[256 * 2];  // interleaved stereo (L=R)
 static int16_t mono[256];
@@ -386,10 +386,12 @@ void audioBegin() {
   p.begin("tamapoke", true);
   gOn = p.getBool("snd", true);
   // "vol2" is 0..100. Saves from before that only have "vol" (0..10), which
-  // scales up rather than being reread as 0..100 percent.
-  if (p.isKey("vol2")) gVol = p.getUChar("vol2", 50);
-  else gVol = p.getUChar("vol", 7) * 10;
-  if (gVol > 100) gVol = 50;
+  // scales up rather than being reread as 0..100 percent. With neither, nobody
+  // has ever touched the slider and the default applies.
+  if (p.isKey("vol2")) gVol = p.getUChar("vol2", AUDIO_VOL_DEFAULT);
+  else if (p.isKey("vol")) gVol = p.getUChar("vol", 2) * 10;
+  else gVol = AUDIO_VOL_DEFAULT;
+  if (gVol > 100) gVol = AUDIO_VOL_DEFAULT;
   p.end();
 
   gReady = true;

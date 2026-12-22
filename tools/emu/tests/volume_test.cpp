@@ -43,6 +43,7 @@ static void up(){ g_touchDown=false; emuFireInterrupt(); pump(3); }
 
 int main(){
   setup();
+  ck(audioVolume() == 20, "a player who never touched the slider starts at 20");
   for(int i=0;i<4;i++) render();
   if (pet.awaitingStarter()) pet.chooseStarter(4);
   dimStage = 0;
