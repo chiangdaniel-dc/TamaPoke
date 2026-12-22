@@ -36,6 +36,8 @@ DEX_COUNT = int(_re.search(r'#define DEX_COUNT (\d+)', _dexh).group(1))
 
 OUT = os.path.join(os.path.dirname(__file__), 'sdcard', 'mons')
 CACHE = os.path.join(os.path.dirname(__file__), 'pmd_cache')
+# Art drawn for this fork: a folder here wins over SpriteCollab's for that dex.
+CUSTOM = os.path.join(os.path.dirname(__file__), 'custom_pets')
 BASE = 'https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite'
 SLOW = 1.4          # the original PMD pace feels fast on the tamagotchi
 MIN_MS = 70
@@ -108,6 +110,9 @@ def pack(dexnum, shiny=False, form=None, out_dir=None):
         sub = '/' + form
     folder = os.path.join(CACHE, f'{dexnum:04d}{"s" if shiny else ""}' + (('_' + form) if form else ''))
     base = f'{BASE}/{dexnum:04d}{sub}'
+    own = os.path.join(CUSTOM, os.path.basename(folder))
+    if os.path.isdir(own):
+        folder = own
     if not fetch(f'{base}/AnimData.xml', os.path.join(folder, 'AnimData.xml')):
         raise RuntimeError('no AnimData.xml')
     anims = load_animdata(folder)
