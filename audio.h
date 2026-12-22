@@ -38,8 +38,9 @@ enum Music : uint8_t { MUS_NONE = 0, MUS_BATTLE, MUS_VICTORY, MUS_LULLABY,   // 
 void audioMusic(uint8_t id);
 uint8_t audioMusicNow();   // what is playing, MUS_NONE when quiet
 
-// 0..10. Stored, and applied as the square wave's amplitude; 0 is silence
+// 0..100. Stored, and applied as the square wave's amplitude; 0 is silence
 // without disabling the system, which is what a mute expects to do.
+#define AUDIO_VOL_DEFAULT 20     // 0..100, until the player picks a level
 void audioSetVolume(uint8_t v);   // 0..100, RAM only: cheap enough to call while dragging
 void audioSaveVolume();           // persist it (NVS), once the drag ends
 uint8_t audioVolume();

@@ -221,7 +221,7 @@ touch them.
 | Time | Volume | Brightness |
 |---|---|---|
 | <img src="docs/screens/set_time.png" width="240"> | <img src="docs/screens/set_volume.png" width="240"> | <img src="docs/screens/set_bright.png" width="240"> |
-| Set the hour and minute | Sound on/off, a draggable 0–100 volume slider, and a TEST beep at the chosen level | Screen brightness 1–10; sleep and idle dimming only ever go below it |
+| Set the hour and minute | Sound on/off, a draggable 0–100 volume slider (starts at 20), and a TEST beep at the chosen level | Screen brightness 1–10; sleep and idle dimming only ever go below it |
 
 | Language | Chinese UI | |
 |---|---|---|
