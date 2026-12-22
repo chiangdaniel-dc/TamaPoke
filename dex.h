@@ -873,7 +873,7 @@ static const DexEntry DEX_TBL[DEX_COUNT + 1] = {
 };
 
 // the game's first egg: classic starters
-static const int16_t CLASSIC_DEX[] = { 83, 4, 7, 1, 25, 133 };
+static const int16_t CLASSIC_DEX[] = { 1, 4, 83, 7, 25, 133 };
 #define NUM_CLASSIC_DEX 6
 
 // Which generation an egg may come from. A region is decided by the BASE
@@ -884,7 +884,7 @@ struct RegionInfo {
   const int16_t *starters;
   uint8_t starterCount;
 };
-static const int16_t REGION_START_KANTO[] = { 83, 4, 7, 1, 25, 133 };
+static const int16_t REGION_START_KANTO[] = { 1, 4, 83, 7, 25, 133 };
 static const int16_t REGION_START_JOHTO[] = { 152, 155, 158 };
 static const int16_t REGION_START_HOENN[] = { 252, 255, 258 };
 static const int16_t REGION_START_SINNOH[] = { 387, 390, 393 };

@@ -874,7 +874,7 @@ static const uint8_t CRACK2[][2] = { {11,13},{12,14},{11,15},{20,12},{19,13},{20
 #define STAR_COUNT 40
 
 bool wasPressed = false;
-// starter choice (first game): Kurasi / Charmander / Squirtle in Kanto, 3 rows
+// starter choice (first game): Bulbasaur / Charmander / Kurasi in Kanto, 3 rows
 // The first-boot starter list is the FRONT of each region's starter array in
 // dex.h -- not a copy of it. That array is also the pool a region's first egg
 // is drawn from (pet.cpp rollInRegion), where Kanto's five deliberately include

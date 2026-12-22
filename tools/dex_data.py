@@ -855,7 +855,7 @@ DEX = [
 CUSTOM_PETS = {83: 261}
 
 # the game's first egg is always a classic starter
-CLASSIC = [83, 4, 7, 1, 25, 133]
+CLASSIC = [1, 4, 83, 7, 25, 133]
 
 # National dex ranges, and the starters offered for a first egg in each.
 #
@@ -875,9 +875,9 @@ EEVEE_BRANCHES = [134, 135, 136, 196, 197, 470, 471, 700]
 
 REGIONS = [
     # The first three are the ones the starter screen shows; the rest only come
-    # as a first egg. 83 is KURASI, in Bulbasaur's place. To give it
+    # as a first egg. 83 is KURASI, in Squirtle's place. To give it
     # another starter's place, swap the order here and re-run gen_dex.py.
-    ('KANTO', 1,   151, [83, 4, 7, 1, 25, 133]),
+    ('KANTO', 1,   151, [1, 4, 83, 7, 25, 133]),
     ('JOHTO', 152, 251, [152, 155, 158]),
     ('HOENN', 252, 386, [252, 255, 258]),
     ('SINNOH', 387, 493, [387, 390, 393]),
